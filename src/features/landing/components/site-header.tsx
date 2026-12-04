@@ -55,6 +55,11 @@ export function SiteHeader({ locale, labels, nav }: SiteHeaderProps) {
             ))}
           </ul>
         </nav>
+        {/* A plain anchor: another application serves /login on this host. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- the rule takes /login for a [locale] page */}
+        <a href="/login" className={linkClass}>
+          {nav.signIn}
+        </a>
       </div>
     </header>
   );
