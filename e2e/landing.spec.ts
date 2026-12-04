@@ -56,6 +56,18 @@ test.describe("locale pages", () => {
     });
   }
 
+  for (const { locale, name } of [
+    { locale: "en", name: "Sign in" },
+    { locale: "ko", name: "로그인" },
+  ]) {
+    test(`links /${locale} to the sign-in page`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await expect(
+        page.getByRole("banner").getByRole("link", { name, exact: true }),
+      ).toHaveAttribute("href", "/login");
+    });
+  }
+
   test("names the home link by its visible text", async ({ page }) => {
     await page.goto("/ko");
     await expect(
@@ -121,6 +133,7 @@ test.describe("keyboard", () => {
       "#approach",
       "/en",
       "/ko",
+      "/login",
       "/en",
     ];
 

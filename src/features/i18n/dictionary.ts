@@ -16,6 +16,7 @@ export interface Dictionary {
   nav: {
     mission: string;
     approach: string;
+    signIn: string;
   };
   hero: {
     eyebrow: string;

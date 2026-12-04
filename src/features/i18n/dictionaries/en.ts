@@ -14,6 +14,7 @@ export const en: Dictionary = {
   nav: {
     mission: "Mission",
     approach: "How we work",
+    signIn: "Sign in",
   },
   hero: {
     eyebrow: "People and AI agents",

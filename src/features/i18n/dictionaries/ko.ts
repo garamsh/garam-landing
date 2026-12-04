@@ -14,6 +14,7 @@ export const ko: Dictionary = {
   nav: {
     mission: "미션",
     approach: "일하는 방식",
+    signIn: "로그인",
   },
   hero: {
     eyebrow: "사람과 AI 에이전트",
