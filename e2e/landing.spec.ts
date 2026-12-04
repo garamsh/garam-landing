@@ -121,6 +121,20 @@ test.describe("corporate page", () => {
   }
 });
 
+test.describe("narrow screens", () => {
+  test.use({ viewport: { width: 320, height: 700 } });
+
+  for (const locale of ["en", "ko"]) {
+    test(`/${locale} does not scroll sideways at 320px`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const width = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(width).toBe(320);
+    });
+  }
+});
+
 test.describe("keyboard", () => {
   test("tabs through the skip link, header, content and footer in order", async ({
     page,

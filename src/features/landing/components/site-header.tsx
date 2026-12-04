@@ -25,7 +25,7 @@ export function SiteHeader({ locale, labels, nav }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-content items-center gap-6 px-6 py-2">
+      <div className="mx-auto flex w-full max-w-content items-center gap-6 px-6 py-2 max-[360px]:gap-1">
         <BrandMark href={localePath(locale)} />
         <nav aria-label={labels.sections} className="hidden md:block">
           <ul className="flex items-center gap-3">
