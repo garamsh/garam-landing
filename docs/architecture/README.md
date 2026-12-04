@@ -23,5 +23,6 @@ Current architecture of the system and the decisions behind it. This file is the
 - `structure.md` — the structural rules: the domain shape, the sibling relation, the composition site, the features and their dependency direction.
 - `i18n.md` — locales, how a visitor reaches one, and where the copy lives.
 - `seo.md` — metadata, alternates, sitemap, robots, structured data and the share image.
+- `deployment.md` — the container image, its publishing and the paths the site is routed.
 - `landing.md` — the landing page's sections, type, motion and accessibility baseline.
 - `adr/0001-domain-structure.md` — ADR 0001: partition the system by domain, one feature per domain.

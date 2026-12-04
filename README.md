@@ -20,6 +20,10 @@ The build downloads fonts from Google Fonts, so it needs network access.
 
 Copy `.env.example` to `.env.local` to set `NEXT_PUBLIC_SITE_URL`, the public origin used for canonical URLs, the sitemap and structured data. It defaults to `https://garam.sh`.
 
+## Image
+
+`docker build -t garam-landing .` builds the production image, which serves on port 3000. See `docs/architecture/deployment.md`.
+
 ## Layout
 
 - `src/app/` holds routes only.
