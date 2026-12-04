@@ -121,6 +121,40 @@ test.describe("corporate page", () => {
   }
 });
 
+test.describe("narrow screens", () => {
+  for (const width of [320, 375, 390]) {
+    for (const locale of ["en", "ko"]) {
+      test(`/${locale} header fits ${width}px with a one-line sign in link`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 700 });
+        await page.goto(`/${locale}`);
+        const layout = await page.evaluate(() => {
+          const range = document.createRange();
+          range.selectNodeContents(
+            document.querySelector('header a[href="/login"]')!,
+          );
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            signInLines: new Set(
+              [...range.getClientRects()].map((rect) => Math.round(rect.top)),
+            ).size,
+          };
+        });
+        expect(layout).toEqual({ scrollWidth: width, signInLines: 1 });
+      });
+    }
+  }
+
+  test("the header keeps its full spacing from 400px", async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 700 });
+    await page.goto("/en");
+    const row = page.locator("header > div");
+    await expect(row).toHaveCSS("column-gap", "24px");
+    await expect(row).toHaveCSS("padding-left", "24px");
+  });
+});
+
 test.describe("keyboard", () => {
   test("tabs through the skip link, header, content and footer in order", async ({
     page,
